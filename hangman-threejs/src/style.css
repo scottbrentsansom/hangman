@@ -14,6 +14,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* let the game shrink to the viewport on narrow screens */
   place-items: start center; /* pin to the top instead of centring vertically */
@@ -25,11 +26,14 @@ body {
 .game {
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
   padding: 0.5rem 2rem 1rem; width: 100%; max-width: 640px; text-align: center;
+  min-height: 100vh; min-height: 100dvh; /* so the stage can take up the spare height below */
 }
 .score { margin: 0; opacity: 0.8; }
 
-/* The three.js canvas fills this box; drag it to rotate the gallows. */
-.stage { position: relative; width: 100%; max-width: 520px; height: min(42vh, 340px); cursor: grab; touch-action: none; }
+/* The three.js canvas fills this box; drag it to rotate the gallows. It is at least
+   the old fixed height and grows into any spare room on a tall screen (up to 520px,
+   so it never gets narrower than it is tall) instead of leaving blank space below. */
+.stage { position: relative; width: 100%; max-width: 520px; flex: 1 1 auto; min-height: min(42vh, 340px); max-height: 520px; cursor: grab; touch-action: none; }
 .stage:active { cursor: grabbing; }
 .stage .hint {
   position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.25rem; margin: 0; padding: 0.3rem 0.6rem;
@@ -37,7 +41,7 @@ body {
   border-radius: 6px; background: color-mix(in srgb, var(--bg) 80%, transparent);
 }
 .stage .hint[hidden] { display: none; }
-.stage canvas { display: block; width: 100%; height: 100%; }
+.stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; } /* out of flow so the canvas never props the stage open */
 
 .loading { min-height: 2.5rem; line-height: 2.5rem; opacity: 0.8; }
 /* Up to 12 letters always fit on one line: the slots, and the letters in them,
