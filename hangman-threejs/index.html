@@ -9,10 +9,10 @@
     <main class="game">
       <p class="score" id="score"></p>
 
-      <div class="stage" id="stage" aria-label="3D hangman gallows. Drag to rotate.">
-        <!-- Floats over the bottom of the scene so a hint never makes the page taller. -->
-        <p class="hint" id="hint" hidden></p>
-      </div>
+      <div class="stage" id="stage" aria-label="3D hangman gallows. Drag to rotate."></div>
+
+      <!-- Its own row under the scene, so it never sits on the gallows. The stage shrinks to make room. -->
+      <p class="hint" id="hint" hidden></p>
 
       <div class="word" id="word"></div>
 
