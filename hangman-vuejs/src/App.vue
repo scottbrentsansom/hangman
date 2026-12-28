@@ -11,7 +11,7 @@ import { BUILD_ID } from './build'
 
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('')
 
-// Urban Dictionary words and definitions are opt-in; the local word bank is the default.
+// Urban Dictionary words and definitions start on (the player can switch them off); the local word bank is the fallback.
 const urbanOn = ref(loadUrbanOptIn())
 const supply = new WordSupply(WORDS, urbanOn.value)
 

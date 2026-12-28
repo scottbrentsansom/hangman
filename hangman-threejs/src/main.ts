@@ -59,7 +59,7 @@ setTheme(theme)
 
 // ---- game state -----------------------------------------------------------
 
-// Urban Dictionary words and definitions are opt-in; the local word bank is the default.
+// Urban Dictionary words and definitions start on (the player can switch them off); the local word bank is the fallback.
 let urbanOn = loadUrbanOptIn()
 const supply = new WordSupply(WORDS, urbanOn)
 
