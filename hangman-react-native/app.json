@@ -14,7 +14,11 @@
       }
     },
     "android": {
-      "package": "com.scottbrentsansom.urbanhang"
+      "package": "com.scottbrentsansom.urbanhang",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#111111"
+      }
     },
     "ios": {
       "bundleIdentifier": "com.scottbrentsansom.urbanhang",
@@ -22,6 +26,7 @@
         "ITSAppUsesNonExemptEncryption": false
       }
     },
-    "owner": "scottbrentsansom"
+    "owner": "scottbrentsansom",
+    "icon": "./assets/icon.png"
   }
 }
