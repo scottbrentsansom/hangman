@@ -14,10 +14,10 @@
       }
     },
     "android": {
-      "package": "com.scottbrentsansom.reactnativehangman"
+      "package": "com.scottbrentsansom.urbanhang"
     },
     "ios": {
-      "bundleIdentifier": "com.scottbrentsansom.reactnativehangman",
+      "bundleIdentifier": "com.scottbrentsansom.urbanhang",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
