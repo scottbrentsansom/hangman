@@ -25,8 +25,8 @@ public class Hangman extends JFrame {
 
     private static final int MAX_WRONG = 6;
 
-    // Random words come from Urban Dictionary, with WORDS as the fallback, but only once
-    // the player opts in with the toggle button (off by default; the choice is remembered).
+    // Random words come from Urban Dictionary, with WORDS as the fallback, unless the player
+    // switches it off with the toggle button (on by default; the choice is remembered).
     // Urban Dictionary is user-written and unmoderated, and nothing is filtered for
     // content; entries are only filtered so they are playable (a single word of
     // plain letters and a sensible length).
@@ -71,7 +71,7 @@ public class Hangman extends JFrame {
     // with synchronized); the other fields are only touched on the Swing event thread.
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
     private final java.util.List<String> buffer = new ArrayList<>();
-    private boolean urbanOn = PREFS.getBoolean(PREF_URBAN, false);
+    private boolean urbanOn = PREFS.getBoolean(PREF_URBAN, true);
     private boolean fetching;
     private int failures;
     private long retryAt;

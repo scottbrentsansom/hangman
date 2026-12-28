@@ -14,8 +14,8 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('')
 
-// Urban Dictionary words and definitions are opt-in (off until the player switches them on),
-// and the choice is remembered. The local word bank is the default.
+// Urban Dictionary words and definitions start ON; the player can switch them off, and the
+// choice is remembered ('1' on, '0' off; nothing stored means on). The local word bank is the fallback.
 const URBAN_KEY = 'hangman-urban-dictionary'
 const supply = new WordSupply(WORDS)
 
@@ -27,7 +27,7 @@ function Game() {
   wordRef.current = word
   const loading = word === ''
   const [guessed, setGuessed] = useState<ReadonlySet<string>>(new Set())
-  const [urbanOn, setUrbanOn] = useState(false)
+  const [urbanOn, setUrbanOn] = useState(true)
   const urbanRef = useRef(urbanOn)
   urbanRef.current = urbanOn
   const [wins, setWins] = useState(0)
@@ -71,14 +71,14 @@ function Game() {
     }
   }, [isOver, word, urbanOn])
 
-  // Read the saved Urban Dictionary choice, then start. If it is on, give Urban Dictionary a
-  // moment to answer; otherwise the first word is local.
+  // Read the saved Urban Dictionary choice (on unless saved as off), then start. If it is on,
+  // give Urban Dictionary a moment to answer; otherwise the first word is local.
   useEffect(() => {
     let cancelled = false
     void (async () => {
       const stored = await AsyncStorage.getItem(URBAN_KEY).catch(() => null)
       if (cancelled) return
-      const on = stored === '1'
+      const on = stored !== '0'
       urbanRef.current = on
       setUrbanOn(on)
       supply.setEnabled(on)
@@ -94,7 +94,7 @@ function Game() {
     const next = !urbanOn
     setUrbanOn(next)
     supply.setEnabled(next) // takes effect from the next round
-    void (next ? AsyncStorage.setItem(URBAN_KEY, '1') : AsyncStorage.removeItem(URBAN_KEY)).catch(() => {})
+    void AsyncStorage.setItem(URBAN_KEY, next ? '1' : '0').catch(() => {})
   }
 
   // With Urban Dictionary on, the hint is the word's definition (with the word masked);
