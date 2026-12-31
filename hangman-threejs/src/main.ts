@@ -41,7 +41,26 @@ const els = {
 // ---- theme ----------------------------------------------------------------
 
 let theme: Theme = loadTheme()
-const scene = new GallowsScene(els.stage)
+const scene = createScene()
+
+// WebGL can be unavailable (hardware acceleration off, a GPU blocklist, a blocked context).
+// `new GallowsScene` throws then, and as this runs at the top level it used to stop the whole
+// script: no keyboard, no word, no buttons. Fall back to a text stand-in so the game still plays.
+function createScene(): Pick<GallowsScene, 'setColors' | 'setWrong' | 'setOutcome'> {
+  try {
+    return new GallowsScene(els.stage)
+  } catch (err) {
+    console.warn('3D view unavailable, playing without it:', err)
+    els.stage.classList.add('no-webgl')
+    els.stage.innerHTML = '<p>The 3D gallows needs WebGL, which this browser has turned off. Switch on hardware acceleration to see it.</p><p class="wrong-count"></p>'
+    const count = els.stage.querySelector('.wrong-count') as HTMLElement
+    return {
+      setColors() {},
+      setWrong(wrong: number) { count.textContent = `Wrong guesses: ${wrong} of ${MAX_WRONG}` },
+      setOutcome() {},
+    }
+  }
+}
 
 function setTheme(next: Theme): void {
   theme = next
